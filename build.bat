@@ -11,12 +11,12 @@ if not exist "%CSC%" (
 )
 
 set "UI=/r:System.Windows.Forms.dll /r:System.Drawing.dll"
-set "LIB=src\Headset.cs src\Protocol.cs src\Hid.cs src\IconArt.cs"
+set "SHARED=src\Headset.cs src\Protocol.cs src\Hid.cs src\IconArt.cs"
 if not exist dist mkdir dist
 
-"%CSC%" /nologo /optimize+ /target:winexe %UI% /out:dist\BarracudaBattery.exe src\TrayApp.cs %LIB% || goto :failed
+"%CSC%" /nologo /optimize+ /target:winexe %UI% /out:dist\BarracudaBattery.exe src\TrayApp.cs %SHARED% || goto :failed
 "%CSC%" /nologo /optimize+ /target:exe /out:dist\BarracudaProbe.exe tools\BarracudaProbe.cs src\Protocol.cs src\Hid.cs || goto :failed
-"%CSC%" /nologo /target:exe %UI% /out:dist\Tests.exe tests\Tests.cs %LIB% || goto :failed
+"%CSC%" /nologo /target:exe %UI% /out:dist\Tests.exe tests\Tests.cs %SHARED% || goto :failed
 dist\Tests.exe || goto :failed
 
 echo.
