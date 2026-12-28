@@ -10,8 +10,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Barracuda Battery (unofficial)")]
 [assembly: AssemblyProduct("Barracuda Battery")]
 [assembly: AssemblyDescription("Headset battery in the tray over the 2.4 GHz dongle. Not affiliated with Razer.")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 // A hidden top-level window: Windows tells these when any device is plugged in or removed.
 class DeviceWatcher : NativeWindow
