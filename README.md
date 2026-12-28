@@ -35,7 +35,14 @@ The exe is not code-signed, so Windows SmartScreen may warn the first time you r
 
 ## Build
 
-Run `build.bat`. It uses the C# compiler included with Windows and runs the tests.
+Run `build.bat`. It uses the C# compiler included with Windows, runs the tests and puts the
+programs in `dist`.
+
+| Folder | Contents |
+|---|---|
+| `src` | the app |
+| `tests` | parser and alert tests |
+| `tools` | the probe used to work out the headset's messages |
 
 ## What it sends to the headset
 

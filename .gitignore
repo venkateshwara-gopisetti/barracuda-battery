@@ -1,4 +1,4 @@
-*.exe
+dist/
 probe_log.txt
 icon_preview.png
 docs/

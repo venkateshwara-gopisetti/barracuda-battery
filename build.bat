@@ -11,14 +11,16 @@ if not exist "%CSC%" (
 )
 
 set "UI=/r:System.Windows.Forms.dll /r:System.Drawing.dll"
+set "LIB=src\Headset.cs src\Protocol.cs src\Hid.cs src\IconArt.cs"
+if not exist dist mkdir dist
 
-"%CSC%" /nologo /optimize+ /target:winexe %UI% /out:BarracudaBattery.exe TrayApp.cs Headset.cs Protocol.cs Hid.cs IconArt.cs || goto :failed
-"%CSC%" /nologo /optimize+ /target:exe /out:BarracudaProbe.exe BarracudaProbe.cs Protocol.cs Hid.cs || goto :failed
-"%CSC%" /nologo /target:exe %UI% /out:Tests.exe Tests.cs Headset.cs Protocol.cs Hid.cs IconArt.cs || goto :failed
-"%~dp0Tests.exe" || goto :failed
+"%CSC%" /nologo /optimize+ /target:winexe %UI% /out:dist\BarracudaBattery.exe src\TrayApp.cs %LIB% || goto :failed
+"%CSC%" /nologo /optimize+ /target:exe /out:dist\BarracudaProbe.exe tools\BarracudaProbe.cs src\Protocol.cs src\Hid.cs || goto :failed
+"%CSC%" /nologo /target:exe %UI% /out:dist\Tests.exe tests\Tests.cs %LIB% || goto :failed
+dist\Tests.exe || goto :failed
 
 echo.
-echo Built BarracudaBattery.exe
+echo Built dist\BarracudaBattery.exe
 exit /b 0
 
 :failed
