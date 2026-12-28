@@ -4,6 +4,10 @@ Shows your headset's battery percentage in the Windows tray over the 2.4 GHz don
 
 Unofficial. Not affiliated with or endorsed by Razer. Use at your own risk.
 
+![Illustration of the headset icon in the taskbar with its battery level tooltip](images/tray.png)
+
+*Illustration of the tray icon and tooltip.*
+
 ## Supported devices
 
 | Dongle USB ID | Name it reports | Status |
@@ -27,6 +31,8 @@ Needs Windows 10 or 11; there is nothing else to install.
    stays invisible until the dongle is there.
 
 To remove it: untick that option, choose **Exit**, and delete the exe.
+
+![The icon at full, normal, low, charging and headset off](images/icon-states.png)
 
 Icon: a headset inside a ring that empties as the battery drains. Hover for the exact percentage.
 The ring is green normally, blue while charging and red at 20% or below; a faded icon means the headset is off or not answering.
