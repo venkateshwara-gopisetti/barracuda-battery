@@ -41,9 +41,6 @@ class TrayApp : ApplicationContext
     const int RetryWait = 30 * 1000;
 
     [DllImport("user32.dll")]
-    static extern bool DestroyIcon(IntPtr handle);
-
-    [DllImport("user32.dll")]
     static extern bool SetProcessDPIAware();
 
     readonly NotifyIcon tray = new NotifyIcon();
@@ -53,7 +50,6 @@ class TrayApp : ApplicationContext
     readonly LowBatteryAlert alert = new LowBatteryAlert();
     volatile bool changed;
     readonly DeviceWatcher devices = new DeviceWatcher();
-    IntPtr iconHandle;
 
     TrayApp()
     {
@@ -106,10 +102,9 @@ class TrayApp : ApplicationContext
     {
         using (Bitmap b = IconArt.Draw(r, SystemInformation.SmallIconSize.Width, LightTaskbar()))
         {
-            IntPtr handle = b.GetHicon();
-            tray.Icon = Icon.FromHandle(handle);
-            if (iconHandle != IntPtr.Zero) DestroyIcon(iconHandle);
-            iconHandle = handle;
+            Icon old = tray.Icon;
+            tray.Icon = IconArt.ToIcon(b);
+            if (old != null) old.Dispose();
         }
         tray.Text = r.Describe();
         tray.Visible = r.State != LinkState.NoDongle;
